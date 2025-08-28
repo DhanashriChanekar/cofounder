@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Cofounder</title>
+</head>
+<body>
+  <h2>Add a Cofounder</h2>
+  <form action="/add-cofounder" method="POST" enctype="multipart/form-data">
+    <label>Name:</label>
+    <input type="text" name="name" required><br><br>
+
+    <label>Role:</label>
+    <input type="text" name="role" required><br><br>
+
+    <label>Email:</label>
+    <input type="email" name="email" required><br><br>
+
+    <label>Bio:</label>
+    <textarea name="bio"></textarea><br><br>
+
+    <label>Picture:</label>
+    <input type="file" name="picture" accept="image/*"><br><br>
+
+    <button type="submit">Add Cofounder</button>
+  </form>
+
+  <br><br>
+  <h2>List of Cofounders</h2>
+  <button onclick="fetchCofounders()">Show Cofounders</button>
+  <ul id="cofounder-list"></ul>
+
+  <script>
+    async function fetchCofounders() {
+      const res = await fetch("/cofounders");
+      const data = await res.json();
+      const list = document.getElementById("cofounder-list");
+      list.innerHTML = "";
+      data.forEach(c => {
+        const li = document.createElement("li");
+        li.textContent = `${c.name} - ${c.role} - ${c.email}`;
+        if (c.picture) {
+          const img = document.createElement("img");
+          img.src = "/" + c.picture;
+          img.width = 80;
+          li.appendChild(img);
+        }
+        list.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>
